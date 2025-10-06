@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Por Trás do Óbvio: A Química Fora dos Laboratórios</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .intro {
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+        
+        .myth-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .myth-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .myth-header {
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .myth-title {
+            flex: 1;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .myth-tag {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .myth-tag.myth {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .myth-tag.reality {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .myth-content {
+            padding: 1.5rem;
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-left: 4px solid var(--secondary);
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .chemistry-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            color: var(--secondary);
+        }
+        
+        .interactive-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pressure-demo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 2rem 0;
+        }
+        
+        .pressure-slider {
+            width: 80%;
+            margin: 1rem 0;
+        }
+        
+        .thermometer {
+            width: 40px;
+            height: 200px;
+            background: linear-gradient(to top, #3498db, #e74c3c);
+            border-radius: 20px;
+            position: relative;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .mercury {
+            width: 100%;
+            background: linear-gradient(to top, #e74c3c, #3498db);
+            position: absolute;
+            bottom: 0;
+            transition: height 1s ease;
+        }
+        
+        .temperature-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        
+        .altitude-display {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+        
+        .concentration-chart {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .concentration-bar {
+            width: 60px;
+            height: 200px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            margin: 0 10px;
+        }
+        
+        .alcohol-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: #3498db;
+            transition: height 1s ease;
+        }
+        
+        .concentration-label {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .effectiveness {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .myth-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .myth-tag {
+                margin-top: 0.5rem;
+            }
+            
+            .concentration-chart {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .concentration-bar {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Por Trás do Óbvio: A Química Fora dos Laboratórios</h1>
+            <p class="intro">Desmistificando conceitos do cotidiano através da química</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <p>Quantas "verdades" aceitamos no nosso dia a dia sem questionar? Neste site, vamos explorar alguns mitos comuns e revelar a verdade química por trás deles.</p>
+        </section>
+        
+        <section class="myth-card">
+            <div class="myth-header">
+                <div class="chemistry-icon">💧</div>
+                <div class="myth-title">A água ferve a 100°C</div>
+                <div class="myth-tag myth">MITO</div>
+            </div>
+            <div class="myth-content">
+                <p>A temperatura de ebulição da água varia com a pressão atmosférica. Apenas ao nível do mar (1 atm) a água ferve a 100°C.</p>
+                
+                <div class="explanation">
+                    <h3>Explicação Química:</h3>
+                    <p>A ebulição ocorre quando a pressão de vapor do líquido iguala a pressão atmosférica. Em altitudes mais elevadas, onde a pressão atmosférica é menor, a água ferve a temperaturas mais baixas. Por exemplo, no topo do Monte Everest (8.848m), a água ferve a apenas 68°C.</p>
+                    <p>Por outro lado, em panelas de pressão, a pressão interna é maior, permitindo que a água atinja temperaturas superiores a 100°C antes de ferver, o que cozinha os alimentos mais rapidamente.</p>
+                </div>
+                
+                <div class="interactive-section">
+                    <h3>Demonstração Interativa: Pressão x Temperatura de Ebulição</h3>
+                    <div class="pressure-demo">
+                        <div class="thermometer">
+                            <div class="mercury" id="mercury" style="height: 60%;"></div>
+                        </div>
+                        <div class="temperature-display" id="temp-display">80°C</div>
+                        <div class="altitude-display" id="altitude-display">Nível do Mar (0m)</div>
+                        <input type="range" min="0" max="100" value="60" class="pressure-slider" id="pressure-slider">
+                        <p>Arraste para simular diferentes altitudes/pressões</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="myth-card">
+            <div class="myth-header">
+                <div class="chemistry-icon">🧴</div>
+                <div class="myth-title">Álcool de maior concentração é melhor antisséptico</div>
+                <div class="myth-tag myth">MITO</div>
+            </div>
+            <div class="myth-content">
+                <p>O álcool 70% é mais eficiente como antisséptico do que o álcool 96%.</p>
+                
+                <div class="explanation">
+                    <h3>Explicação Química:</h3>
+                    <p>A água presente no álcool 70% desempenha um papel crucial na desnaturação das proteínas dos microrganismos. Ela facilita a penetração do álcool através da membrana celular e retarda a evaporação, permitindo um tempo de contato maior com os microrganismos.</p>
+                    <p>O álcool 96% evapora rapidamente, reduzindo seu tempo de ação, e pode até causar a coagulação superficial das proteínas, formando uma barreira que protege o interior da célula microbiana.</p>
+                </div>
+                
+                <div class="interactive-section">
+                    <h3>Eficácia Antisséptica por Concentração</h3>
+                    <div class="concentration-chart">
+                        <div class="concentration-item">
+                            <div class="concentration-bar">
+                                <div class="alcohol-fill" style="height: 40%;"></div>
+                            </div>
+                            <div class="concentration-label">40%</div>
+                            <div class="effectiveness">Baixa</div>
+                        </div>
+                        <div class="concentration-item">
+                            <div class="concentration-bar">
+                                <div class="alcohol-fill" style="height: 70%;"></div>
+                            </div>
+                            <div class="concentration-label">70%</div>
+                            <div class="effectiveness">Ótima</div>
+                        </div>
+                        <div class="concentration-item">
+                            <div class="concentration-bar">
+                                <div class="alcohol-fill" style="height: 90%;"></div>
+                            </div>
+                            <div class="concentration-label">90%</div>
+                            <div class="effectiveness">Moderada</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="myth-card">
+            <div class="myth-header">
+                <div class="chemistry-icon">⚗️</div>
+                <div class="myth-title">Só a água causa a oxidação de metais</div>
+                <div class="myth-tag myth">MITO</div>
+            </div>
+            <div class="myth-content">
+                <p>A água sozinha não é a principal responsável pela oxidação dos metais.</p>
+                
+                <div class="explanation">
+                    <h3>Explicação Química:</h3>
+                    <p>A oxidação (ferrugem no caso do ferro) é um processo eletroquímico que requer a presença de um eletrólito para facilitar a transferência de elétrons. Íons dissolvidos na água (sais, ácidos, bases) atuam como catalisadores, acelerando as reações de oxidação.</p>
+                    <p>É por isso que objetos metálicos enferrujam mais rapidamente em ambientes marinhos (presença de sal) ou industriais (presença de poluentes ácidos).</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="myth-card">
+            <div class="myth-header">
+                <div class="chemistry-icon">🍬</div>
+                <div class="myth-title">Comer doces dá mais energia</div>
+                <div class="myth-tag myth">MITO PARCIAL</div>
+            </div>
+            <div class="myth-content">
+                <p>O açúcar pode causar um pico rápido de energia, mas este efeito é breve e muitas vezes seguido por uma queda de energia.</p>
+                
+                <div class="explanation">
+                    <h3>Explicação Química:</h3>
+                    <p>Os carboidratos simples presentes nos doces são rapidamente digeridos e absorvidos, causando um aumento rápido da glicose no sangue. Isso estimula a liberação de insulina, que por sua vez pode levar a uma queda brusca nos níveis de glicose, resultando em fadiga.</p>
+                    <p>Além disso, o metabolismo do açúcar consome vitaminas do complexo B, que são essenciais para a produção de energia, podendo paradoxalmente contribuir para o cansaço.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="myth-card">
+            <div class="myth-header">
+                <div class="chemistry-icon">🍝</div>
+                <div class="myth-title">Óleo na água evita que o macarrão grude</div>
+                <div class="myth-tag myth">MITO</div>
+            </div>
+            <div class="myth-content">
+                <p>Adicionar óleo à água do cozimento não impede que o macarrão grude.</p>
+                
+                <div class="explanation">
+                    <h3>Explicação Química:</h3>
+                    <p>Como o óleo e a água não se misturam (devido à diferença de polaridade), o óleo forma uma camada superficial que não entra em contato com a massa durante o cozimento.</p>
+                    <p>O que realmente evita que o macarrão grude é:</p>
+                    <ul>
+                        <li>Usar uma quantidade adequada de água (cerca de 1 litro para cada 100g de massa)</li>
+                        <li>Mexer nos primeiros minutos de cozimento, quando o amido está sendo liberado</li>
+                        <li>Coar imediatamente após o cozimento e adicionar o molho rapidamente</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="myth-card">
+            <div class="myth-header">
+                <div class="chemistry-icon">🌿</div>
+                <div class="myth-title">Produtos naturais são mais seguros que industrializados</div>
+                <div class="myth-tag myth">MITO PARCIAL</div>
+            </div>
+            <div class="myth-content">
+                <p>Nem todos os produtos naturais são seguros, e nem todos os industrializados são perigosos.</p>
+                
+                <div class="explanation">
+                    <h3>Explicação Química:</h3>
+                    <p>A natureza produz diversas substâncias tóxicas. Por exemplo, a cicuta, o arsênio e muitas toxinas fúngicas são completamente naturais. A segurança de um produto depende de sua composição química, não de sua origem.</p>
+                    <p>Produtos industrializados passam por rigorosos controles de qualidade e testes de segurança. A química permite criar compostos específicos com propriedades desejadas e eliminar impurezas perigosas.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="myth-card">
+            <div class="myth-header">
+                <div class="chemistry-icon">🥤</div>
+                <div class="myth-title">Refrigerante desgasta os dentes</div>
+                <div class="myth-tag reality">REALIDADE PARCIAL</div>
+            </div>
+            <div class="myth-content">
+                <p>Refrigerantes podem contribuir para a erosão dental, mas o efeito depende de vários fatores.</p>
+                
+                <div class="explanation">
+                    <h3>Explicação Química:</h3>
+                    <p>Os refrigerantes contêm ácidos (fosfórico, cítrico, carbônico) que podem dissolver o esmalte dental (composto principalmente por hidroxiapatita). No entanto:</p>
+                    <ul>
+                        <li>O desgaste é gradual e depende da frequência de consumo</li>
+                        <li>Nos estágios iniciais, o esmalte pode se remineralizar com a ajuda da saliva</li>
+                        <li>A má higiene bucal potencializa os efeitos negativos</li>
+                        <li>Beber com canudo e enxaguar a boca com água após o consumo reduz o contato com os dentes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="myth-card">
+            <div class="myth-header">
+                <div class="chemistry-icon">🧼</div>
+                <div class="myth-title">Quanto mais espuma, melhor a limpeza</div>
+                <div class="myth-tag myth">MITO</div>
+            </div>
+            <div class="myth-content">
+                <p>A quantidade de espuma não está diretamente relacionada com o poder de limpeza.</p>
+                
+                <div class="explanation">
+                    <h3>Explicação Química:</h3>
+                    <p>A espuma são simplesmente bolhas de ar presas em uma película de surfactante. A eficácia de um detergente está na sua capacidade de formar micelas - estruturas onde as moléculas de surfactante se organizam com a parte hidrofílica voltada para fora e a parte hidrofóbica para dentro, aprisionando a gordura.</p>
+                    <p>Muitos produtos adicionam agentes espumantes especificamente para criar a percepção de eficácia, sem melhorar realmente a limpeza.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="myth-card">
+            <div class="myth-header">
+                <div class="chemistry-icon">🥚</div>
+                <div class="myth-title">Ovo boia quando está estragado</div>
+                <div class="myth-tag reality">REALIDADE</div>
+            </div>
+            <div class="myth-content">
+                <p>O teste da flutuação é um método confiável para verificar a frescura dos ovos.</p>
+                
+                <div class="explanation">
+                    <h3>Explicação Química:</h3>
+                    <p>A casca do ovo é porosa, permitindo trocas gasosas com o ambiente. Com o tempo:</p>
+                    <ul>
+                        <li>Água e gases internos escapam, reduzindo a massa do ovo</li>
+                        <li>Ar entra, formando uma bolsa de gás interna que aumenta a flutuabilidade</li>
+                        <li>Ovos frescos têm pouca bolsa de ar e afundam na água</li>
+                        <li>Ovos velhos têm maior bolsa de ar e tendem a flutuar</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="myth-card">
+            <div class="myth-header">
+                <div class="chemistry-icon">🍚</div>
+                <div class="myth-title">Arroz fica mais solto com óleo ou limão</div>
+                <div class="myth-tag reality">REALIDADE</div>
+            </div>
+            <div class="myth-content">
+                <p>Adicionar óleo ou limão ao cozimento do arroz realmente ajuda a deixá-lo mais solto.</p>
+                
+                <div class="explanation">
+                    <h3>Explicação Química:</h3>
+                    <p><strong>Óleo:</strong> Forma uma película ao redor dos grãos, reduzindo a liberação de amido e impedindo que os grãos grudem uns nos outros.</p>
+                    <p><strong>Limão:</strong> O ácido cítrico altera o pH da água, o que ajuda a manter a estrutura dos grãos e reduz a gelatinização do amido, resultando em grãos mais firmes e soltos.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Trabalho desenvolvido para a FECIB - Por Trás do Óbvio: A Química Fora dos Laboratórios</p>
+            <p>© 2023 - Todos os direitos reservados</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Interatividade para o termômetro de pressão
+        const pressureSlider = document.getElementById('pressure-slider');
+        const mercury = document.getElementById('mercury');
+        const tempDisplay = document.getElementById('temp-display');
+        const altitudeDisplay = document.getElementById('altitude-display');
+        
+        pressureSlider.addEventListener('input', function() {
+            const value = parseInt(this.value);
+            let temp, altitude, altitudeText;
+            
+            if (value <= 20) {
+                // Alta altitude
+                temp = 70 + (value / 20) * 10; // 70-80°C
+                altitude = 8000 - (value / 20) * 4000; // 4000-8000m
+                altitudeText = "Alta Altitude (" + Math.round(altitude) + "m)";
+            } else if (value <= 60) {
+                // Média altitude
+                temp = 80 + ((value - 20) / 40) * 10; // 80-90°C
+                altitude = 4000 - ((value - 20) / 40) * 3500; // 500-4000m
+                altitudeText = "Média Altitude (" + Math.round(altitude) + "m)";
+            } else {
+                // Baixa altitude
+                temp = 90 + ((value - 60) / 40) * 10; // 90-100°C
+                altitude = 500 - ((value - 60) / 40) * 500; // 0-500m
+                altitudeText = "Baixa Altitude (" + Math.round(altitude) + "m)";
+            }
+            
+            // Atualizar display
+            tempDisplay.textContent = Math.round(temp) + "°C";
+            altitudeDisplay.textContent = altitudeText;
+            
+            // Atualizar altura do mercúrio (invertido porque 100°C = menor altura)
+            const mercuryHeight = 100 - (temp - 70) / 30 * 100;
+            mercury.style.height = mercuryHeight + "%";
+        });
+    </script>
+</body>
+</html>
